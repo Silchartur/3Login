@@ -1,8 +1,14 @@
 <?php
 
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UsuariosController;
+use App\Http\Controllers\GestoresController;
+use App\Http\Controllers\AdministrativosController;
+use App\Http\Controllers\OperariosController;
 
-Route::get('/user', function (Request $request) {
-    return $request->user();
-})->middleware('auth:api');
+Route::post('/login/{rol}', [UsuariosController::class, 'login']);
+
+Route::middleware('auth:gestor,administrativo,operario')->group(function () {
+    Route::post('/logout', [UsuariosController::class, 'logout']);
+});
+

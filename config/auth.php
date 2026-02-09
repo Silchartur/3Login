@@ -41,17 +41,18 @@ return [
             'provider' => 'users',
         ],
         'gestor' => [
-            'driver' => 'session', 
+            'driver' => 'passport',
             'provider' => 'gestores'
         ],
         'administrativo' => [
-            'driver' => 'session', 
+            'driver' => 'passport',
             'provider' => 'administrativos'
             ],
         'operario' => [
-            'driver' => 'session', 
+            'driver' => 'passport',
             'provider' => 'operarios'
         ],
+
     ],
 
     /*
@@ -72,10 +73,7 @@ return [
     */
 
     'providers' => [
-        'users' => [
-            'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', App\Models\User::class),
-        ],  
+
         'operarios' => [
             'driver' => 'eloquent',
             //'model' => env('AUTH_MODEL', App\Models\User::class),
